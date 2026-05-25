@@ -1,0 +1,1980 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trash2Cash — Turn Waste Into Worth</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f0a;
+    --surface: #111811;
+    --surface2: #182018;
+    --surface3: #1e281e;
+    --green: #4ade80;
+    --green2: #22c55e;
+    --green-dim: #16a34a;
+    --amber: #fbbf24;
+    --amber2: #f59e0b;
+    --red: #f87171;
+    --text: #e8f5e8;
+    --text-dim: #8aab8a;
+    --text-muted: #4a6b4a;
+    --border: #1f3a1f;
+    --border2: #2a4a2a;
+    --glow: rgba(74, 222, 128, 0.15);
+    --glow2: rgba(74, 222, 128, 0.08);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+  /* ── PAGE SYSTEM ── */
+  .page { display: none; min-height: 100vh; animation: fadeIn 0.4s ease; }
+  .page.active { display: flex; flex-direction: column; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── NAVBAR ── */
+  .navbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 40px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10, 15, 10, 0.8);
+    backdrop-filter: blur(20px);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px; font-weight: 800; letter-spacing: -0.5px;
+    color: var(--green);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--green), var(--green-dim));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .nav-steps { display: flex; gap: 6px; }
+  .nav-step {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--border2); transition: all 0.3s;
+  }
+  .nav-step.done { background: var(--green2); }
+  .nav-step.active { background: var(--green); box-shadow: 0 0 8px var(--green); width: 24px; border-radius: 4px; }
+  .nav-user {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: var(--text-dim);
+  }
+  .avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-dim), var(--surface3));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 600; color: var(--green);
+    border: 1px solid var(--border2);
+  }
+
+  /* ── BUTTONS ── */
+  .btn {
+    padding: 13px 28px; border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500;
+    cursor: pointer; border: none; transition: all 0.25s; outline: none;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary {
+    background: var(--green2); color: #051205;
+    box-shadow: 0 4px 20px rgba(34, 197, 94, 0.3);
+  }
+  .btn-primary:hover { background: var(--green); transform: translateY(-1px); box-shadow: 0 6px 28px rgba(34, 197, 94, 0.45); }
+  .btn-secondary {
+    background: var(--surface2); color: var(--text);
+    border: 1px solid var(--border2);
+  }
+  .btn-secondary:hover { background: var(--surface3); border-color: var(--text-muted); }
+  .btn-ghost {
+    background: transparent; color: var(--green);
+    border: 1px solid var(--border2);
+  }
+  .btn-ghost:hover { background: var(--glow2); border-color: var(--green-dim); }
+  .btn-amber { background: var(--amber); color: #1a0a00; }
+  .btn-amber:hover { background: var(--amber2); transform: translateY(-1px); }
+  .btn-full { width: 100%; justify-content: center; }
+  .btn-sm { padding: 8px 18px; font-size: 13px; }
+  .btn-lg { padding: 16px 36px; font-size: 16px; }
+
+  /* ── FORMS ── */
+  .form-group { margin-bottom: 20px; }
+  .form-label {
+    display: block; margin-bottom: 7px;
+    font-size: 13px; font-weight: 500; color: var(--text-dim);
+    letter-spacing: 0.3px;
+  }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; padding: 13px 16px;
+    background: var(--surface2); color: var(--text);
+    border: 1px solid var(--border2); border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif; font-size: 15px;
+    transition: all 0.2s; outline: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--green-dim);
+    box-shadow: 0 0 0 3px var(--glow);
+    background: var(--surface3);
+  }
+  .form-input::placeholder { color: var(--text-muted); }
+  .form-select { appearance: none; cursor: pointer; }
+  .form-select option { background: var(--surface); }
+  .form-textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .input-icon { position: relative; }
+  .input-icon .form-input { padding-left: 44px; }
+  .input-icon .icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 16px; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: all 0.25s;
+  }
+  .card:hover { border-color: var(--border2); }
+  .card-glow { box-shadow: 0 0 40px var(--glow2); }
+
+  /* ── BADGES ── */
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+  }
+  .badge-green { background: rgba(34, 197, 94, 0.12); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.2); }
+  .badge-amber { background: rgba(251, 191, 36, 0.12); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.2); }
+  .badge-red { background: rgba(248, 113, 113, 0.12); color: var(--red); border: 1px solid rgba(248, 113, 113, 0.2); }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 30px; right: 30px;
+    background: var(--surface3); border: 1px solid var(--green-dim);
+    color: var(--text); padding: 14px 22px; border-radius: var(--radius-sm);
+    font-size: 14px; z-index: 10000;
+    transform: translateY(100px); opacity: 0;
+    transition: all 0.3s; pointer-events: none;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+  #toast.error { border-color: var(--red); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex; align-items: center; gap: 16px;
+    color: var(--text-muted); font-size: 13px; margin: 20px 0;
+  }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* ── STEP HEADER ── */
+  .step-header { text-align: center; margin-bottom: 40px; }
+  .step-label {
+    font-size: 12px; font-weight: 600; letter-spacing: 2px;
+    color: var(--green); text-transform: uppercase; margin-bottom: 10px;
+  }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 34px; font-weight: 800; line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .step-subtitle { color: var(--text-dim); font-size: 16px; }
+
+  /* ═══════════════════════════════════════
+     PAGE 1: AUTH (Login / Register)
+  ═══════════════════════════════════════ */
+  #page-auth {
+    align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 30% 20%, rgba(22, 163, 74, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 80%, rgba(74, 222, 128, 0.05) 0%, transparent 50%),
+                var(--bg);
+    padding: 40px 20px;
+  }
+  .auth-container {
+    width: 100%; max-width: 460px;
+  }
+  .auth-logo {
+    text-align: center; margin-bottom: 36px;
+  }
+  .auth-logo .logo { justify-content: center; font-size: 28px; margin-bottom: 8px; }
+  .auth-tagline { color: var(--text-muted); font-size: 14px; }
+  .auth-tabs {
+    display: flex; background: var(--surface2);
+    border-radius: var(--radius-sm); padding: 4px; margin-bottom: 28px;
+    border: 1px solid var(--border);
+  }
+  .auth-tab {
+    flex: 1; padding: 10px; text-align: center;
+    font-size: 14px; font-weight: 500; cursor: pointer;
+    border-radius: 8px; transition: all 0.2s; color: var(--text-muted);
+  }
+  .auth-tab.active { background: var(--surface3); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+
+  .auth-form { display: none; }
+  .auth-form.active { display: block; }
+
+  .social-btn {
+    width: 100%; padding: 12px;
+    background: var(--surface2); border: 1px solid var(--border2);
+    border-radius: var(--radius-sm); cursor: pointer;
+    color: var(--text); font-size: 14px; font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .social-btn:hover { background: var(--surface3); border-color: var(--text-muted); }
+
+  .terms-text { font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 14px; line-height: 1.6; }
+  .terms-text a { color: var(--green); text-decoration: none; }
+
+  /* ═══════════════════════════════════════
+     PAGE 2: WASTE SELECTION
+  ═══════════════════════════════════════ */
+  #page-waste {
+    background: var(--bg);
+  }
+  .page-body { flex: 1; padding: 50px 40px; max-width: 900px; margin: 0 auto; width: 100%; }
+
+  .waste-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .waste-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    cursor: pointer; text-align: center;
+    transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .waste-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--glow2); opacity: 0; transition: opacity 0.25s;
+  }
+  .waste-card:hover::before { opacity: 1; }
+  .waste-card:hover { border-color: var(--green-dim); transform: translateY(-3px); }
+  .waste-card.selected { border-color: var(--green2); background: var(--surface2); }
+  .waste-card.selected::before { opacity: 1; }
+  .waste-card .check {
+    position: absolute; top: 12px; right: 12px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--green2); display: none;
+    align-items: center; justify-content: center; font-size: 12px;
+  }
+  .waste-card.selected .check { display: flex; }
+  .waste-icon { font-size: 42px; margin-bottom: 14px; display: block; }
+  .waste-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+  .waste-price { font-size: 13px; color: var(--green); }
+  .waste-desc { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+
+  .qty-notice {
+    margin-top: 24px;
+    padding: 14px 20px;
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.2);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px; color: var(--amber);
+  }
+  .qty-notice strong { font-weight: 600; }
+
+  .qty-input-row { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+  .qty-item {
+    flex: 1; min-width: 160px;
+    background: var(--surface2); border: 1px solid var(--border2);
+    border-radius: var(--radius-sm); padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .qty-item label { font-size: 13px; color: var(--text-dim); flex: 1; }
+  .qty-item input {
+    width: 70px; padding: 6px 10px;
+    background: var(--surface3); border: 1px solid var(--border2);
+    border-radius: 6px; color: var(--text); font-size: 14px;
+    text-align: center; outline: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .qty-item span { font-size: 12px; color: var(--text-muted); }
+
+  /* ═══════════════════════════════════════
+     PAGE 3: ACCOUNT + LOCATION
+  ═══════════════════════════════════════ */
+  #page-account { background: var(--bg); }
+
+  .map-mock {
+    width: 100%; height: 260px;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    position: relative; overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .map-mock-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.4;
+  }
+  .map-mock-roads {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, transparent 30%, var(--border2) 30%, var(--border2) 32%, transparent 32%),
+      linear-gradient(to bottom, transparent 45%, var(--border2) 45%, var(--border2) 48%, transparent 48%),
+      linear-gradient(to right, transparent 65%, var(--border2) 65%, var(--border2) 67%, transparent 67%);
+    opacity: 0.6;
+  }
+  .map-pin {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -60%);
+    font-size: 32px; animation: bounce 2s infinite;
+  }
+  @keyframes bounce { 0%, 100% { transform: translate(-50%, -60%); } 50% { transform: translate(-50%, -70%); } }
+  .map-overlay {
+    position: absolute; bottom: 14px; left: 14px; right: 14px;
+    background: rgba(10,15,10,0.85); border: 1px solid var(--border2);
+    border-radius: var(--radius-sm); padding: 10px 14px;
+    font-size: 13px; color: var(--text-dim); backdrop-filter: blur(10px);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .map-locate-btn {
+    position: absolute; top: 14px; right: 14px;
+    background: var(--surface3); border: 1px solid var(--border2);
+    border-radius: var(--radius-sm); padding: 8px 14px;
+    font-size: 13px; color: var(--green); cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .map-locate-btn:hover { background: var(--glow); }
+
+  /* ═══════════════════════════════════════
+     PAGE 4: PICKUP DETAILS
+  ═══════════════════════════════════════ */
+  #page-pickup { background: var(--bg); }
+  .time-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 8px; }
+  .time-slot {
+    padding: 10px; text-align: center;
+    background: var(--surface2); border: 1px solid var(--border2);
+    border-radius: var(--radius-sm); cursor: pointer;
+    font-size: 13px; transition: all 0.2s; color: var(--text-dim);
+  }
+  .time-slot:hover { border-color: var(--green-dim); color: var(--text); }
+  .time-slot.selected { border-color: var(--green2); color: var(--green); background: rgba(34, 197, 94, 0.08); }
+  .time-slot.unavailable { opacity: 0.3; cursor: not-allowed; }
+
+  .pickup-summary {
+    background: var(--surface2); border: 1px solid var(--border2);
+    border-radius: var(--radius); padding: 20px; margin-top: 24px;
+  }
+  .pickup-summary-title { font-size: 13px; font-weight: 600; color: var(--text-dim); margin-bottom: 14px; letter-spacing: 1px; text-transform: uppercase; }
+  .summary-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-key { font-size: 14px; color: var(--text-muted); }
+  .summary-val { font-size: 14px; font-weight: 500; }
+
+  /* ═══════════════════════════════════════
+     PAGE 5: TRACKING
+  ═══════════════════════════════════════ */
+  #page-tracking { background: var(--bg); }
+  .tracking-id {
+    background: var(--surface2); border: 1px solid var(--green-dim);
+    border-radius: var(--radius); padding: 20px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 30px;
+  }
+  .tracking-id-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+  .tracking-id-val { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; color: var(--green); letter-spacing: 2px; }
+  .copy-btn { background: var(--glow2); border: 1px solid var(--border2); color: var(--green); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+  .copy-btn:hover { background: var(--glow); }
+
+  .tracking-steps { position: relative; padding-left: 30px; }
+  .tracking-steps::before {
+    content: ''; position: absolute; left: 10px; top: 20px; bottom: 20px;
+    width: 2px; background: var(--border2);
+  }
+  .track-step { position: relative; padding: 0 0 28px 30px; }
+  .track-dot {
+    position: absolute; left: -24px; top: 3px;
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 2px solid var(--border2); background: var(--bg);
+    display: flex; align-items: center; justify-content: center; font-size: 9px;
+    transition: all 0.3s;
+  }
+  .track-step.done .track-dot { background: var(--green2); border-color: var(--green2); }
+  .track-step.active .track-dot { background: var(--amber); border-color: var(--amber); box-shadow: 0 0 10px rgba(251, 191, 36, 0.4); animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+  .track-title { font-size: 15px; font-weight: 500; margin-bottom: 3px; }
+  .track-desc { font-size: 13px; color: var(--text-muted); }
+  .track-time { font-size: 12px; color: var(--green); margin-top: 4px; }
+
+  .track-map {
+    width: 100%; height: 220px;
+    background: var(--surface2); border: 1px solid var(--border2);
+    border-radius: var(--radius); position: relative; overflow: hidden;
+    margin-top: 24px;
+  }
+  .truck-icon { position: absolute; font-size: 28px; animation: drive 4s linear infinite; }
+  @keyframes drive { 0% { left: 5%; top: 60%; } 50% { left: 50%; top: 40%; } 100% { left: 85%; top: 60%; } }
+  .track-route {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, transparent 5%, rgba(74, 222, 128, 0.1) 50%, transparent 85%);
+  }
+
+  /* ═══════════════════════════════════════
+     PAGE 6: MEDIA UPLOAD
+  ═══════════════════════════════════════ */
+  #page-media { background: var(--bg); }
+  .upload-zone {
+    border: 2px dashed var(--border2); border-radius: var(--radius);
+    padding: 50px 30px; text-align: center; cursor: pointer;
+    transition: all 0.25s; margin-bottom: 20px;
+  }
+  .upload-zone:hover, .upload-zone.drag { border-color: var(--green-dim); background: var(--glow2); }
+  .upload-icon { font-size: 44px; margin-bottom: 16px; }
+  .upload-title { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .upload-sub { font-size: 14px; color: var(--text-muted); }
+  .upload-formats { display: flex; gap: 8px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+  .format-pill { padding: 4px 12px; background: var(--surface2); border: 1px solid var(--border2); border-radius: 20px; font-size: 12px; color: var(--text-dim); }
+
+  .media-preview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+  .media-thumb {
+    aspect-ratio: 1; border-radius: 10px;
+    background: var(--surface2); border: 1px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; position: relative; overflow: hidden; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .media-thumb:hover { border-color: var(--green-dim); }
+  .media-thumb .remove {
+    position: absolute; top: 5px; right: 5px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(248, 113, 113, 0.8); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; cursor: pointer; transition: all 0.2s;
+  }
+  .file-input-hidden { display: none; }
+
+  /* ═══════════════════════════════════════
+     PAGE 7: MARKETPLACE
+  ═══════════════════════════════════════ */
+  #page-market { background: var(--bg); }
+  .market-filters {
+    display: flex; gap: 10px; margin-bottom: 28px; flex-wrap: wrap;
+  }
+  .filter-pill {
+    padding: 8px 18px; border-radius: 20px;
+    background: var(--surface2); border: 1px solid var(--border2);
+    font-size: 13px; cursor: pointer; transition: all 0.2s; color: var(--text-dim);
+  }
+  .filter-pill:hover { border-color: var(--green-dim); color: var(--text); }
+  .filter-pill.active { background: rgba(34, 197, 94, 0.1); border-color: var(--green2); color: var(--green); }
+
+  .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .product-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    transition: all 0.25s; cursor: pointer;
+  }
+  .product-card:hover { border-color: var(--border2); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+  .product-img {
+    height: 160px; display: flex; align-items: center; justify-content: center;
+    font-size: 54px; position: relative;
+  }
+  .product-img-bg { position: absolute; inset: 0; opacity: 0.06; }
+  .product-info { padding: 16px; }
+  .product-name { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+  .product-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; display: flex; gap: 10px; }
+  .product-price-row { display: flex; align-items: center; justify-content: space-between; }
+  .product-price { font-size: 18px; font-weight: 700; color: var(--green); font-family: 'Syne', sans-serif; }
+  .product-price span { font-size: 12px; color: var(--text-muted); font-family: 'DM Sans', sans-serif; font-weight: 400; }
+  .buy-btn {
+    padding: 7px 16px; background: var(--green2); color: #051205;
+    border: none; border-radius: 8px; font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+  }
+  .buy-btn:hover { background: var(--green); }
+  .product-qty-badge {
+    position: absolute; top: 10px; right: 10px;
+    background: rgba(10,15,10,0.8); border: 1px solid var(--border2);
+    border-radius: 6px; padding: 3px 8px; font-size: 11px; color: var(--text-dim);
+  }
+
+  /* ═══════════════════════════════════════
+     PAGE 8: PAYMENT
+  ═══════════════════════════════════════ */
+  #page-payment { background: var(--bg); }
+  .payment-layout { display: grid; grid-template-columns: 1fr 380px; gap: 24px; }
+  .payment-methods { margin-bottom: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pay-method {
+    padding: 14px; background: var(--surface2); border: 2px solid var(--border2);
+    border-radius: var(--radius-sm); cursor: pointer; text-align: center;
+    font-size: 13px; transition: all 0.2s; color: var(--text-dim);
+  }
+  .pay-method .pay-icon { font-size: 24px; display: block; margin-bottom: 6px; }
+  .pay-method:hover { border-color: var(--green-dim); color: var(--text); }
+  .pay-method.selected { border-color: var(--green2); color: var(--green); background: rgba(34, 197, 94, 0.05); }
+
+  .card-visual {
+    width: 100%; padding: 24px; border-radius: 16px;
+    background: linear-gradient(135deg, #0d2214 0%, #163220 50%, #0f2a1a 100%);
+    border: 1px solid var(--green-dim);
+    margin-bottom: 24px; position: relative; overflow: hidden;
+    min-height: 180px;
+  }
+  .card-visual::before {
+    content: ''; position: absolute; top: -30px; right: -30px;
+    width: 150px; height: 150px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(34, 197, 94, 0.15), transparent);
+  }
+  .card-chip { width: 42px; height: 32px; background: linear-gradient(135deg, var(--amber2), var(--amber)); border-radius: 5px; margin-bottom: 28px; }
+  .card-number { font-size: 18px; letter-spacing: 4px; margin-bottom: 20px; font-family: 'Syne', sans-serif; color: var(--text); }
+  .card-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+  .card-holder-label, .card-expiry-label { font-size: 10px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+  .card-holder-val, .card-expiry-val { font-size: 14px; font-weight: 500; }
+
+  .order-summary {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px; position: sticky; top: 80px;
+  }
+  .order-summary-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 20px; }
+  .order-line { display: flex; justify-content: space-between; padding: 10px 0; font-size: 14px; border-bottom: 1px solid var(--border); }
+  .order-line:last-of-type { border-bottom: none; }
+  .order-line.total { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; color: var(--green); padding-top: 16px; border-top: 1px solid var(--border2); }
+  .order-earning { background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.2); border-radius: var(--radius-sm); padding: 14px; margin: 16px 0; text-align: center; }
+  .order-earning .amount { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--green); }
+  .order-earning .label { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+
+  .security-badges { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .sec-badge { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-muted); }
+
+  /* ═══════════════════════════════════════
+     PAGE 9: SUCCESS
+  ═══════════════════════════════════════ */
+  #page-success {
+    align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at center, rgba(22, 163, 74, 0.1) 0%, transparent 60%), var(--bg);
+    text-align: center; padding: 40px 20px;
+  }
+  .success-icon {
+    width: 100px; height: 100px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green2), var(--green-dim));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px; margin: 0 auto 28px;
+    animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 0 60px rgba(34, 197, 94, 0.4);
+  }
+  @keyframes scaleIn { from { transform: scale(0); } to { transform: scale(1); } }
+  .success-title { font-family: 'Syne', sans-serif; font-size: 38px; font-weight: 800; margin-bottom: 12px; }
+  .success-sub { font-size: 17px; color: var(--text-dim); max-width: 380px; line-height: 1.6; margin: 0 auto 36px; }
+  .success-stats {
+    display: flex; gap: 16px; justify-content: center; margin-bottom: 36px; flex-wrap: wrap;
+  }
+  .stat-box {
+    background: var(--surface); border: 1px solid var(--border2);
+    border-radius: var(--radius); padding: 20px 28px; min-width: 140px;
+  }
+  .stat-val { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--green); }
+  .stat-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+  .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 10001; }
+  .confetti-piece {
+    position: absolute; width: 8px; height: 8px;
+    animation: confetti-fall linear forwards;
+  }
+  @keyframes confetti-fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar-wrap {
+    width: 100%; height: 3px; background: var(--border);
+    position: relative;
+  }
+  .progress-bar-fill { height: 100%; background: var(--green2); transition: width 0.4s ease; }
+
+  /* ── BOTTOM ACTION BAR ── */
+  .bottom-bar {
+    padding: 20px 40px;
+    border-top: 1px solid var(--border);
+    background: rgba(10, 15, 10, 0.8);
+    backdrop-filter: blur(20px);
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; bottom: 0;
+  }
+  .bottom-bar-info { font-size: 13px; color: var(--text-muted); }
+  .bottom-bar-actions { display: flex; gap: 12px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .navbar { padding: 14px 20px; }
+    .page-body { padding: 30px 20px; }
+    .waste-grid { grid-template-columns: repeat(2, 1fr); }
+    .form-row { grid-template-columns: 1fr; }
+    .time-slots { grid-template-columns: repeat(2, 1fr); }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .payment-layout { grid-template-columns: 1fr; }
+    .media-preview { grid-template-columns: repeat(3, 1fr); }
+    .bottom-bar { padding: 16px 20px; }
+    .step-title { font-size: 26px; }
+  }
+
+  /* ── SECTION DIVIDER ── */
+  .section-divider {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--text-muted); font-size: 12px; letter-spacing: 1.5px;
+    text-transform: uppercase; margin: 28px 0 20px;
+  }
+  .section-divider::before, .section-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* ── RANGE INPUT ── */
+  input[type=range] { accent-color: var(--green2); cursor: pointer; width: 100%; }
+  input[type=date] { color-scheme: dark; }
+  input[type=number] { -moz-appearance: textfield; }
+  input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+  /* ── CHECKBOX CUSTOM ── */
+  .check-row { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; color: var(--text-dim); }
+  .check-row input[type=checkbox] { accent-color: var(--green2); width: 16px; height: 16px; cursor: pointer; }
+
+  /* ── NOTIFICATION DOT ── */
+  .notif { position: relative; }
+  .notif::after { content: ''; position: absolute; top: 0; right: 0; width: 8px; height: 8px; background: var(--amber); border-radius: 50%; border: 2px solid var(--bg); }
+
+  /* ── LOADING ── */
+  .spinner { display: inline-block; width: 18px; height: 18px; border: 2px solid var(--border2); border-top-color: var(--green); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div id="toast">✓ <span id="toast-msg"></span></div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 1: AUTH
+═══════════════════════════════════════ -->
+<div id="page-auth" class="page active">
+  <div class="auth-container">
+    <div class="auth-logo">
+      <div class="logo">
+        <div class="logo-icon">♻️</div>
+        Trash2Cash
+      </div>
+      <div class="auth-tagline">Turn your waste into real money</div>
+    </div>
+
+    <div class="card card-glow">
+      <div class="auth-tabs">
+        <div class="auth-tab active" onclick="switchAuth('login')">Sign In</div>
+        <div class="auth-tab" onclick="switchAuth('register')">Register</div>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div class="auth-form active" id="auth-login">
+        <button class="social-btn" onclick="showToast('Google sign-in coming soon!')">
+          <span>🇬</span> Continue with Google
+        </button>
+        <button class="social-btn" onclick="showToast('Phone sign-in coming soon!')">
+          <span>📱</span> Continue with Phone
+        </button>
+        <div class="divider">or sign in with email</div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <div class="input-icon">
+            <span class="icon">✉️</span>
+            <input class="form-input" type="email" id="login-email" placeholder="you@example.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-icon">
+            <span class="icon">🔒</span>
+            <input class="form-input" type="password" id="login-password" placeholder="••••••••">
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; margin-bottom:20px;">
+          <a href="#" style="font-size:13px; color:var(--green); text-decoration:none;">Forgot password?</a>
+        </div>
+        <button class="btn btn-primary btn-full btn-lg" onclick="doLogin()">
+          Sign In →
+        </button>
+        <p class="terms-text">By continuing you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a></p>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div class="auth-form" id="auth-register">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input class="form-input" type="text" id="reg-fname" placeholder="Ravi">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input class="form-input" type="text" id="reg-lname" placeholder="Kumar">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <div class="input-icon">
+            <span class="icon">✉️</span>
+            <input class="form-input" type="email" id="reg-email" placeholder="ravi@example.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <div class="input-icon">
+            <span class="icon">📱</span>
+            <input class="form-input" type="tel" id="reg-phone" placeholder="+91 9876543210">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input class="form-input" type="password" id="reg-pass" placeholder="••••••••">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input class="form-input" type="password" id="reg-confirm" placeholder="••••••••">
+          </div>
+        </div>
+        <label class="check-row" style="margin-bottom:20px;">
+          <input type="checkbox" id="reg-terms">
+          I agree to the <a href="#" style="color:var(--green); margin-left:4px;">Terms &amp; Privacy Policy</a>
+        </label>
+        <button class="btn btn-primary btn-full btn-lg" onclick="doRegister()">
+          Create Account →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 2: WASTE TYPE SELECTION
+═══════════════════════════════════════ -->
+<div id="page-waste" class="page">
+  <nav class="navbar">
+    <div class="logo"><div class="logo-icon">♻️</div>Trash2Cash</div>
+    <div class="nav-steps">
+      <div class="nav-step done"></div>
+      <div class="nav-step active"></div>
+      <div class="nav-step"></div>
+      <div class="nav-step"></div>
+      <div class="nav-step"></div>
+      <div class="nav-step"></div>
+      <div class="nav-step"></div>
+    </div>
+    <div class="nav-user">
+      <span id="nav-username">Ravi K.</span>
+      <div class="avatar" id="nav-avatar">R</div>
+    </div>
+  </nav>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:28%"></div></div>
+
+  <div class="page-body">
+    <div class="step-header">
+      <div class="step-label">Step 1 of 6</div>
+      <h1 class="step-title">What waste do you have?</h1>
+      <p class="step-subtitle">Select all categories that apply. Minimum 50 kg per category.</p>
+    </div>
+
+    <div class="waste-grid">
+      <div class="waste-card" onclick="toggleWaste(this, 'glass')" data-type="glass">
+        <div class="check">✓</div>
+        <span class="waste-icon">🪟</span>
+        <div class="waste-name">Glass</div>
+        <div class="waste-price">₹2 – ₹5 / kg</div>
+        <div class="waste-desc">Bottles, jars, windowpanes</div>
+      </div>
+      <div class="waste-card" onclick="toggleWaste(this, 'rubber')" data-type="rubber">
+        <div class="check">✓</div>
+        <span class="waste-icon">🔩</span>
+        <div class="waste-name">Rubber</div>
+        <div class="waste-price">₹8 – ₹15 / kg</div>
+        <div class="waste-desc">Tyres, tubes, pipes</div>
+      </div>
+      <div class="waste-card" onclick="toggleWaste(this, 'plastic')" data-type="plastic">
+        <div class="check">✓</div>
+        <span class="waste-icon">🧴</span>
+        <div class="waste-name">Plastic</div>
+        <div class="waste-price">₹10 – ₹25 / kg</div>
+        <div class="waste-desc">PET, HDPE, PVC, other</div>
+      </div>
+      <div class="waste-card" onclick="toggleWaste(this, 'metal')" data-type="metal">
+        <div class="check">✓</div>
+        <span class="waste-icon">⚙️</span>
+        <div class="waste-name">Iron / Metal</div>
+        <div class="waste-price">₹25 – ₹45 / kg</div>
+        <div class="waste-desc">Scrap iron, steel, aluminium</div>
+      </div>
+      <div class="waste-card" onclick="toggleWaste(this, 'paper')" data-type="paper">
+        <div class="check">✓</div>
+        <span class="waste-icon">📦</span>
+        <div class="waste-name">Paper</div>
+        <div class="waste-price">₹5 – ₹12 / kg</div>
+        <div class="waste-desc">Newspaper, cardboard, books</div>
+      </div>
+      <div class="waste-card" onclick="toggleWaste(this, 'ewaste')" data-type="ewaste">
+        <div class="check">✓</div>
+        <span class="waste-icon">💻</span>
+        <div class="waste-name">E-Waste</div>
+        <div class="waste-price">₹50 – ₹200 / kg</div>
+        <div class="waste-desc">Electronics, batteries, cables</div>
+      </div>
+    </div>
+
+    <div class="qty-notice" id="qty-notice" style="display:none">
+      ⚠️ <div><strong>Minimum quantity: 50 kg per category.</strong> Please enter the weight for each selected type below.</div>
+    </div>
+
+    <div class="qty-input-row" id="qty-inputs"></div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-bar-info" id="waste-selection-info">No categories selected</div>
+    <div class="bottom-bar-actions">
+      <button class="btn btn-secondary" onclick="goTo('page-auth')">← Back</button>
+      <button class="btn btn-primary" onclick="nextFromWaste()">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 3: ACCOUNT + LOCATION
+═══════════════════════════════════════ -->
+<div id="page-account" class="page">
+  <nav class="navbar">
+    <div class="logo"><div class="logo-icon">♻️</div>Trash2Cash</div>
+    <div class="nav-steps">
+      <div class="nav-step done"></div>
+      <div class="nav-step done"></div>
+      <div class="nav-step active"></div>
+      <div class="nav-step"></div>
+      <div class="nav-step"></div>
+      <div class="nav-step"></div>
+      <div class="nav-step"></div>
+    </div>
+    <div class="nav-user">
+      <span id="nav-username2">Ravi K.</span>
+      <div class="avatar" id="nav-avatar2">R</div>
+    </div>
+  </nav>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:42%"></div></div>
+
+  <div class="page-body">
+    <div class="step-header">
+      <div class="step-label">Step 2 of 6</div>
+      <h1 class="step-title">Account &amp; Location</h1>
+      <p class="step-subtitle">Where should we pick up from?</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;" class="account-grid">
+      <div>
+        <div class="section-divider">Personal Details</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input class="form-input" type="text" id="acc-name" placeholder="Ravi Kumar">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input class="form-input" type="tel" id="acc-phone" placeholder="+91 9876543210">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" id="acc-email" placeholder="ravi@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">ID Type</label>
+          <select class="form-select" id="acc-id-type">
+            <option>Aadhaar Card</option>
+            <option>PAN Card</option>
+            <option>Voter ID</option>
+            <option>Driving Licence</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ID Number</label>
+          <input class="form-input" type="text" id="acc-id-num" placeholder="XXXX XXXX XXXX">
+        </div>
+
+        <div class="section-divider">Bank Details (for payout)</div>
+        <div class="form-group">
+          <label class="form-label">Account Holder Name</label>
+          <input class="form-input" type="text" placeholder="As per bank records">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Account Number</label>
+            <input class="form-input" type="text" placeholder="XXXXXXXXXXXXXXX">
+          </div>
+          <div class="form-group">
+            <label class="form-label">IFSC Code</label>
+            <input class="form-input" type="text" placeholder="SBIN0001234">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">UPI ID (optional)</label>
+          <input class="form-input" type="text" placeholder="ravi@paytm">
+        </div>
+      </div>
+
+      <div>
+        <div class="section-divider">Pickup Location</div>
+        <div class="map-mock">
+          <div class="map-mock-grid"></div>
+          <div class="map-mock-roads"></div>
+          <div class="track-route"></div>
+          <div class="map-pin">📍</div>
+          <div class="map-overlay">📌 Drag pin to adjust your exact location</div>
+          <button class="map-locate-btn" onclick="locateMe()">📡 Use My Location</button>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Address Line 1</label>
+          <input class="form-input" type="text" id="acc-addr1" placeholder="House/Flat No, Street Name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Address Line 2</label>
+          <input class="form-input" type="text" placeholder="Landmark, Area">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">City</label>
+            <input class="form-input" type="text" id="acc-city" placeholder="Vijayawada">
+          </div>
+          <div class="form-group">
+            <label class="form-label">PIN Code</label>
+            <input class="form-input" type="text" placeholder="520001">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">State</label>
+            <select class="form-select">
+              <option>Andhra Pradesh</option>
+              <option>Telangana</option>
+              <option>Karnataka</option>
+              <option>Tamil Nadu</option>
+              <option>Maharashtra</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Type</label>
+            <select class="form-select">
+              <option>Residential</option>
+              <option>Commercial</option>
+              <option>Industrial</option>
+              <option>Factory</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Special Instructions</label>
+          <textarea class="form-textarea" placeholder="Gate code, parking info, access notes..." style="min-height:80px;"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-bar-info">All fields are encrypted and secure</div>
+    <div class="bottom-bar-actions">
+      <button class="btn btn-secondary" onclick="goTo('page-waste')">← Back</button>
+      <button class="btn btn-primary" onclick="nextFromAccount()">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 4: PICKUP DETAILS
+═══════════════════════════════════════ -->
+<div id="page-pickup" class="page">
+  <nav class="navbar">
+    <div class="logo"><div class="logo-icon">♻️</div>Trash2Cash</div>
+    <div class="nav-steps">
+      <div class="nav-step done"></div>
+      <div class="nav-step done"></div>
+      <div class="nav-step done"></div>
+      <div class="nav-step active"></div>
+      <div class="nav-step"></div>
+      <div class="nav-step"></div>
+      <div class="nav-step"></div>
+    </div>
+    <div class="nav-user"><div class="avatar" id="nav-avatar3">R</div></div>
+  </nav>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:57%"></div></div>
+
+  <div class="page-body">
+    <div class="step-header">
+      <div class="step-label">Step 3 of 6</div>
+      <h1 class="step-title">Schedule Your Pickup</h1>
+      <p class="step-subtitle">Choose a convenient date and time slot.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;" class="pickup-grid">
+      <div>
+        <div class="form-group">
+          <label class="form-label">Pickup Date</label>
+          <input class="form-input" type="date" id="pickup-date">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Preferred Time Slot</label>
+          <div class="time-slots">
+            <div class="time-slot" onclick="selectSlot(this)">6 – 8 AM</div>
+            <div class="time-slot" onclick="selectSlot(this)">8 – 10 AM</div>
+            <div class="time-slot selected" onclick="selectSlot(this)">10 AM – 12 PM</div>
+            <div class="time-slot" onclick="selectSlot(this)">12 – 2 PM</div>
+            <div class="time-slot unavailable">2 – 4 PM</div>
+            <div class="time-slot" onclick="selectSlot(this)">4 – 6 PM</div>
+            <div class="time-slot" onclick="selectSlot(this)">6 – 8 PM</div>
+            <div class="time-slot unavailable">8 PM+</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Pickup Vehicle Required</label>
+          <select class="form-select" id="vehicle-type">
+            <option>Auto-Rickshaw (up to 150kg)</option>
+            <option>Mini Truck (up to 500kg)</option>
+            <option>Large Truck (500kg+)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Preparation Notes</label>
+          <textarea class="form-textarea" placeholder="Are items bagged? Sorted? Any heavy machinery needed?" style="min-height:90px;"></textarea>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:4px;">
+          <label class="check-row">
+            <input type="checkbox" checked> Items will be sorted and ready
+          </label>
+          <label class="check-row">
+            <input type="checkbox"> Need help weighing items
+          </label>
+          <label class="check-row">
+            <input type="checkbox"> Request certified weight slip
+          </label>
+        </div>
+      </div>
+
+      <div>
+        <div class="pickup-summary">
+          <div class="pickup-summary-title">📋 Pickup Summary</div>
+          <div class="summary-row"><span class="summary-key">Waste Types</span><span class="summary-val" id="ps-types">–</span></div>
+          <div class="summary-row"><span class="summary-key">Total Weight</span><span class="summary-val" id="ps-weight">–</span></div>
+          <div class="summary-row"><span class="summary-key">Pickup Date</span><span class="summary-val" id="ps-date">–</span></div>
+          <div class="summary-row"><span class="summary-key">Time Slot</span><span class="summary-val" id="ps-slot">10 AM – 12 PM</span></div>
+          <div class="summary-row"><span class="summary-key">Location</span><span class="summary-val" id="ps-loc">–</span></div>
+          <div class="summary-row"><span class="summary-key">Est. Earnings</span><span class="summary-val" style="color:var(--green);" id="ps-earn">–</span></div>
+        </div>
+
+        <div style="margin-top:20px; padding:16px; background:var(--surface2); border:1px solid var(--border2); border-radius:var(--radius-sm);">
+          <div style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">📞 Pickup Coordinator</div>
+          <div style="font-size:15px; font-weight:500; margin-bottom:4px;">Suresh Reddy</div>
+          <div style="font-size:13px; color:var(--text-dim);">+91 98765 43210</div>
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <button class="btn btn-secondary btn-sm" onclick="showToast('Calling coordinator...')">📞 Call</button>
+            <button class="btn btn-secondary btn-sm" onclick="showToast('Opening WhatsApp...')">💬 WhatsApp</button>
+          </div>
+        </div>
+
+        <div style="margin-top:16px; padding:14px; background:rgba(74,222,128,0.05); border:1px solid var(--border2); border-radius:var(--radius-sm);">
+          <div style="font-size:13px; color:var(--green); font-weight:600; margin-bottom:6px;">♻️ Environmental Impact</div>
+          <div style="font-size:13px; color:var(--text-dim); line-height:1.6;">
+            Your recycling will prevent approximately
+            <span style="color:var(--green); font-weight:600;" id="env-impact">–</span>
+            kg of CO₂ from entering the atmosphere.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-bar-info">Pickup is free for orders above 50 kg</div>
+    <div class="bottom-bar-actions">
+      <button class="btn btn-secondary" onclick="goTo('page-account')">← Back</button>
+      <button class="btn btn-primary" onclick="nextFromPickup()">Confirm Pickup →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 5: TRACKING
+═══════════════════════════════════════ -->
+<div id="page-tracking" class="page">
+  <nav class="navbar">
+    <div class="logo"><div class="logo-icon">♻️</div>Trash2Cash</div>
+    <div class="nav-steps">
+      <div class="nav-step done"></div>
+      <div class="nav-step done"></div>
+      <div class="nav-step done"></div>
+      <div class="nav-step done"></div>
+      <div class="nav-step active"></div>
+      <div class="nav-step"></div>
+      <div class="nav-step"></div>
+    </div>
+    <div class="nav-user"><div class="avatar" id="nav-avatar4">R</div></div>
+  </nav>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:71%"></div></div>
+
+  <div class="page-body">
+    <div class="step-header">
+      <div class="step-label">Step 4 of 6</div>
+      <h1 class="step-title">Live Tracking</h1>
+      <p class="step-subtitle">Track your pickup agent in real time.</p>
+    </div>
+
+    <div class="tracking-id">
+      <div>
+        <div class="tracking-id-label">Tracking ID</div>
+        <div class="tracking-id-val" id="tracking-id-val">T2C-2024-XXXX</div>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span class="badge badge-amber">🟡 Scheduled</span>
+        <button class="copy-btn" onclick="copyTrackingId()">📋 Copy</button>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;" class="track-grid">
+      <div>
+        <div class="tracking-steps">
+          <div class="track-step done">
+            <div class="track-dot">✓</div>
+            <div class="track-title">Order Confirmed</div>
+            <div class="track-desc">Pickup request received</div>
+            <div class="track-time">Today, 10:22 AM</div>
+          </div>
+          <div class="track-step done">
+            <div class="track-dot">✓</div>
+            <div class="track-title">Agent Assigned</div>
+            <div class="track-desc">Suresh Reddy — Auto TS-09-AB-1234</div>
+            <div class="track-time">Today, 10:30 AM</div>
+          </div>
+          <div class="track-step active">
+            <div class="track-dot">●</div>
+            <div class="track-title">En Route to Pickup</div>
+            <div class="track-desc">Agent is 3.2 km away, ~12 min</div>
+            <div class="track-time">Estimated 10:50 AM</div>
+          </div>
+          <div class="track-step">
+            <div class="track-dot"></div>
+            <div class="track-title">Weighing &amp; Verification</div>
+            <div class="track-desc">Items will be weighed on-site</div>
+            <div class="track-time">Pending</div>
+          </div>
+          <div class="track-step">
+            <div class="track-dot"></div>
+            <div class="track-title">Picked Up</div>
+            <div class="track-desc">Items loaded into vehicle</div>
+            <div class="track-time">Pending</div>
+          </div>
+          <div class="track-step">
+            <div class="track-dot"></div>
+            <div class="track-title">Payment Processed</div>
+            <div class="track-desc">Amount credited to your account</div>
+            <div class="track-time">Pending</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="track-map">
+          <div class="map-mock-grid" style="position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px, transparent 1px),linear-gradient(90deg, var(--border) 1px, transparent 1px);background-size:30px 30px;opacity:0.3;"></div>
+          <div class="track-route" style="background:linear-gradient(to right, transparent 5%, rgba(74,222,128,0.08) 40%, rgba(74,222,128,0.08) 70%, transparent 90%);"></div>
+          <!-- Route dots -->
+          <div style="position:absolute;top:40%;left:15%;width:8px;height:8px;background:var(--green2);border-radius:50%;"></div>
+          <div style="position:absolute;top:55%;left:80%;font-size:20px;">🏠</div>
+          <div class="truck-icon">🚛</div>
+          <div style="position:absolute;top:10px;left:14px;background:rgba(10,15,10,0.85);border:1px solid var(--border2);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--amber);">
+            🟡 Live — Agent moving
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">
+          <div style="background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:14px;text-align:center;">
+            <div style="font-size:22px;font-weight:700;font-family:'Syne',sans-serif;color:var(--amber);">~12</div>
+            <div style="font-size:12px;color:var(--text-muted);">min away</div>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:14px;text-align:center;">
+            <div style="font-size:22px;font-weight:700;font-family:'Syne',sans-serif;color:var(--green);">3.2</div>
+            <div style="font-size:12px;color:var(--text-muted);">km away</div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:16px;">
+          <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">🧑 Pickup Agent</div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--green-dim),var(--surface3));display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid var(--border2);">👷</div>
+            <div>
+              <div style="font-weight:600;font-size:15px;">Suresh Reddy</div>
+              <div style="font-size:12px;color:var(--text-muted);">⭐ 4.9 · 1,240 pickups</div>
+            </div>
+            <div style="margin-left:auto;display:flex;gap:8px;">
+              <button class="btn btn-secondary btn-sm" onclick="showToast('Calling agent...')">📞</button>
+              <button class="btn btn-secondary btn-sm" onclick="showToast('Chatting...')">💬</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-bar-info">You'll receive an SMS when agent is 1 km away</div>
+    <div class="bottom-bar-actions">
+      <button class="btn btn-secondary" onclick="goTo('page-pickup')">← Back</button>
+      <button class="btn btn-primary" onclick="goTo('page-media')">Add Photos →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 6: MEDIA UPLOAD
+═══════════════════════════════════════ -->
+<div id="page-media" class="page">
+  <nav class="navbar">
+    <div class="logo"><div class="logo-icon">♻️</div>Trash2Cash</div>
+    <div class="nav-steps">
+      <div class="nav-step done"></div>
+      <div class="nav-step done"></div>
+      <div class="nav-step done"></div>
+      <div class="nav-step done"></div>
+      <div class="nav-step done"></div>
+      <div class="nav-step active"></div>
+      <div class="nav-step"></div>
+    </div>
+    <div class="nav-user"><div class="avatar" id="nav-avatar5">R</div></div>
+  </nav>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:85%"></div></div>
+
+  <div class="page-body">
+    <div class="step-header">
+      <div class="step-label">Step 5 of 6</div>
+      <h1 class="step-title">Add Photos &amp; Videos</h1>
+      <p class="step-subtitle">Help us verify your waste before pickup for faster processing.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+      <div>
+        <input type="file" id="file-input" class="file-input-hidden" multiple accept="image/*,video/*" onchange="handleFiles(event)">
+        <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()">
+          <div class="upload-icon">📸</div>
+          <div class="upload-title">Drop photos or videos here</div>
+          <div class="upload-sub">or click to browse from your device</div>
+          <div class="upload-formats">
+            <span class="format-pill">JPG</span>
+            <span class="format-pill">PNG</span>
+            <span class="format-pill">HEIC</span>
+            <span class="format-pill">MP4</span>
+            <span class="format-pill">MOV</span>
+          </div>
+        </div>
+
+        <div class="media-preview" id="media-preview"></div>
+
+        <div style="margin-top:20px;padding:14px;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius-sm);">
+          <div style="font-size:13px;font-weight:600;color:var(--text-dim);margin-bottom:10px;">📝 Photo Guidelines</div>
+          <div style="font-size:13px;color:var(--text-muted);line-height:1.7;">
+            ✅ Clear photos in good lighting<br>
+            ✅ Show all waste categories separately<br>
+            ✅ Include scale/ruler for size reference<br>
+            ❌ No blurry or dark photos<br>
+            ❌ Max 10 files, 50 MB each
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="padding:20px;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius);margin-bottom:16px;">
+          <div style="font-size:13px;font-weight:600;color:var(--text-dim);margin-bottom:14px;letter-spacing:1px;text-transform:uppercase;">Why add photos?</div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;gap:12px;">
+              <div style="font-size:22px;">⚡</div>
+              <div>
+                <div style="font-weight:600;font-size:14px;margin-bottom:3px;">Faster Processing</div>
+                <div style="font-size:13px;color:var(--text-muted);">Pre-verified items get processed 3x faster</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;">
+              <div style="font-size:22px;">💰</div>
+              <div>
+                <div style="font-weight:600;font-size:14px;margin-bottom:3px;">Better Pricing</div>
+                <div style="font-size:13px;color:var(--text-muted);">Photos help agents give accurate quotes</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;">
+              <div style="font-size:22px;">🛡️</div>
+              <div>
+                <div style="font-weight:600;font-size:14px;margin-bottom:3px;">Dispute Protection</div>
+                <div style="font-size:13px;color:var(--text-muted);">Evidence if quantity dispute arises</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:20px;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius);">
+          <div style="font-size:13px;font-weight:600;color:var(--text-dim);margin-bottom:14px;letter-spacing:1px;text-transform:uppercase;">Sell Second-Hand Items?</div>
+          <p style="font-size:14px;color:var(--text-dim);line-height:1.6;margin-bottom:16px;">
+            Have items that still have usable life? List them on our marketplace to earn more!
+          </p>
+          <button class="btn btn-ghost btn-full" onclick="goTo('page-market')">
+            🛍️ Browse / List Secondhand
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-bar-info" id="media-count">0 files added (optional)</div>
+    <div class="bottom-bar-actions">
+      <button class="btn btn-secondary" onclick="goTo('page-tracking')">← Back</button>
+      <button class="btn btn-primary" onclick="goTo('page-payment')">Continue to Payment →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 7: MARKETPLACE
+═══════════════════════════════════════ -->
+<div id="page-market" class="page">
+  <nav class="navbar">
+    <div class="logo"><div class="logo-icon">♻️</div>Trash2Cash</div>
+    <div class="nav-steps" style="opacity:0.4;">
+      <div class="nav-step done" style="all:unset;font-size:13px;color:var(--text-muted);">🛍️ Marketplace</div>
+    </div>
+    <div class="nav-user"><div class="avatar">R</div></div>
+  </nav>
+
+  <div class="page-body" style="max-width:1100px;">
+    <div class="step-header">
+      <div class="step-label">Secondhand Marketplace</div>
+      <h1 class="step-title">Buy &amp; Sell Used Products</h1>
+      <p class="step-subtitle">Give items a second life. All listings verified by Trash2Cash.</p>
+    </div>
+
+    <div class="market-filters">
+      <div class="filter-pill active" onclick="filterMarket(this,'all')">All Items</div>
+      <div class="filter-pill" onclick="filterMarket(this,'furniture')">🪑 Furniture</div>
+      <div class="filter-pill" onclick="filterMarket(this,'electronics')">📱 Electronics</div>
+      <div class="filter-pill" onclick="filterMarket(this,'appliances')">🧺 Appliances</div>
+      <div class="filter-pill" onclick="filterMarket(this,'vehicles')">🚲 Vehicles</div>
+      <div class="filter-pill" onclick="filterMarket(this,'metal')">⚙️ Metal Parts</div>
+    </div>
+
+    <div class="product-grid" id="product-grid">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <div style="text-align:center;margin-top:32px;">
+      <button class="btn btn-ghost" onclick="showToast('Opening seller form...')">
+        ➕ List Your Item for Sale
+      </button>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-bar-info">All transactions secured by Trash2Cash Escrow</div>
+    <div class="bottom-bar-actions">
+      <button class="btn btn-secondary" onclick="goTo('page-media')">← Back to Upload</button>
+      <button class="btn btn-primary" onclick="goTo('page-payment')">Proceed to Payment →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 8: PAYMENT
+═══════════════════════════════════════ -->
+<div id="page-payment" class="page">
+  <nav class="navbar">
+    <div class="logo"><div class="logo-icon">♻️</div>Trash2Cash</div>
+    <div class="nav-steps">
+      <div class="nav-step done"></div>
+      <div class="nav-step done"></div>
+      <div class="nav-step done"></div>
+      <div class="nav-step done"></div>
+      <div class="nav-step done"></div>
+      <div class="nav-step done"></div>
+      <div class="nav-step active"></div>
+    </div>
+    <div class="nav-user"><div class="avatar">R</div></div>
+  </nav>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:95%"></div></div>
+
+  <div class="page-body" style="max-width:1000px;">
+    <div class="step-header">
+      <div class="step-label">Final Step</div>
+      <h1 class="step-title">Payment Details</h1>
+      <p class="step-subtitle">Choose how you'd like to receive your earnings.</p>
+    </div>
+
+    <div class="payment-layout">
+      <div>
+        <div class="section-divider">Payout Method</div>
+        <div class="payment-methods">
+          <div class="pay-method selected" onclick="selectPayment(this)">
+            <span class="pay-icon">🏦</span>
+            Bank Transfer
+          </div>
+          <div class="pay-method" onclick="selectPayment(this)">
+            <span class="pay-icon">📱</span>
+            UPI / PhonePe
+          </div>
+          <div class="pay-method" onclick="selectPayment(this)">
+            <span class="pay-icon">💳</span>
+            Paytm Wallet
+          </div>
+          <div class="pay-method" onclick="selectPayment(this)">
+            <span class="pay-icon">💵</span>
+            Cash on Pickup
+          </div>
+        </div>
+
+        <div class="section-divider">Card Details</div>
+        <div class="card-visual">
+          <div class="card-chip"></div>
+          <div class="card-number" id="disp-card-num">•••• •••• •••• 1234</div>
+          <div class="card-bottom">
+            <div>
+              <div class="card-holder-label">Card Holder</div>
+              <div class="card-holder-val" id="disp-card-name">RAVI KUMAR</div>
+            </div>
+            <div>
+              <div class="card-expiry-label">Expires</div>
+              <div class="card-expiry-val" id="disp-card-exp">12/27</div>
+            </div>
+            <div style="font-size:28px;opacity:0.6;">💳</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Card Number</label>
+          <input class="form-input" type="text" id="card-num" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Cardholder Name</label>
+            <input class="form-input" type="text" id="card-name" placeholder="RAVI KUMAR" oninput="document.getElementById('disp-card-name').textContent=this.value.toUpperCase()||'RAVI KUMAR'">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Expiry Date</label>
+            <input class="form-input" type="text" id="card-exp" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">CVV</label>
+          <input class="form-input" type="password" placeholder="•••" maxlength="4" style="max-width:120px;">
+        </div>
+
+        <div class="section-divider">Additional Options</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <label class="check-row">
+            <input type="checkbox" checked> Enable auto-payout after each pickup
+          </label>
+          <label class="check-row">
+            <input type="checkbox"> Save card for future transactions
+          </label>
+          <label class="check-row">
+            <input type="checkbox"> Receive payment via Trash2Cash Wallet (earn 2% bonus)
+          </label>
+        </div>
+
+        <div class="security-badges" style="margin-top:20px;">
+          <div class="sec-badge">🔒 256-bit SSL</div>
+          <div class="sec-badge">✅ PCI DSS</div>
+          <div class="sec-badge">🛡️ Razorpay Secured</div>
+          <div class="sec-badge">🏦 RBI Compliant</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="order-summary">
+          <div class="order-summary-title">💰 Earnings Summary</div>
+
+          <div class="order-earning">
+            <div class="amount" id="total-earn">₹2,450</div>
+            <div class="label">Estimated Payout</div>
+          </div>
+
+          <div class="order-line"><span>Plastic (120 kg × ₹12)</span><span style="color:var(--green)">₹1,440</span></div>
+          <div class="order-line"><span>Metal (60 kg × ₹30)</span><span style="color:var(--green)">₹1,800</span></div>
+          <div class="order-line"><span>Paper (80 kg × ₹8)</span><span style="color:var(--green)">₹640</span></div>
+          <div class="order-line" style="color:var(--red);"><span>Platform Fee (5%)</span><span>-₹219</span></div>
+          <div class="order-line" style="color:var(--red);"><span>Pickup Charges</span><span>FREE</span></div>
+          <div class="order-line total"><span>You Receive</span><span>₹3,661</span></div>
+
+          <div style="margin-top:20px;font-size:13px;color:var(--text-muted);line-height:1.6;">
+            ⏱ Payment within <strong style="color:var(--text);">24 hours</strong> of verified pickup.
+            Final amount may vary based on actual weight at pickup.
+          </div>
+
+          <button class="btn btn-primary btn-full btn-lg" style="margin-top:20px;" onclick="confirmPayment()">
+            ✅ Confirm &amp; Submit
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 9: SUCCESS
+═══════════════════════════════════════ -->
+<div id="page-success" class="page">
+  <div class="confetti" id="confetti"></div>
+  <div>
+    <div class="success-icon">✅</div>
+    <h1 class="success-title">You're All Set! 🎉</h1>
+    <p class="success-sub">Your pickup has been scheduled and payment details saved. Time to earn from your trash!</p>
+
+    <div class="success-stats">
+      <div class="stat-box">
+        <div class="stat-val" id="suc-earnings">₹3,661</div>
+        <div class="stat-label">Est. Earnings</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="suc-weight">260 kg</div>
+        <div class="stat-label">Total Waste</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" style="color:var(--amber);">~187</div>
+        <div class="stat-label">kg CO₂ Saved</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="suc-tracking">T2C-5721</div>
+        <div class="stat-label">Tracking ID</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-primary btn-lg" onclick="goTo('page-tracking')">🗺️ Track Pickup</button>
+      <button class="btn btn-secondary btn-lg" onclick="goTo('page-market')">🛍️ Browse Marketplace</button>
+      <button class="btn btn-ghost btn-lg" onclick="resetApp()">➕ New Request</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ── STATE ── */
+  const state = {
+    user: { name: '', email: '' },
+    wastes: {},
+    location: '',
+    pickupDate: '',
+    trackingId: '',
+    mediaFiles: 0
+  };
+
+  /* ── NAV ── */
+  function goTo(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  /* ── TOAST ── */
+  let toastTimer;
+  function showToast(msg, isError = false) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.toggle('error', isError);
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  /* ── AUTH ── */
+  function switchAuth(tab) {
+    document.querySelectorAll('.auth-tab').forEach((t, i) => {
+      t.classList.toggle('active', (i === 0 && tab === 'login') || (i === 1 && tab === 'register'));
+    });
+    document.getElementById('auth-login').classList.toggle('active', tab === 'login');
+    document.getElementById('auth-register').classList.toggle('active', tab === 'register');
+  }
+
+  function doLogin() {
+    const email = document.getElementById('login-email').value;
+    const pass = document.getElementById('login-password').value;
+    if (!email || !pass) { showToast('Please fill in all fields', true); return; }
+    const name = email.split('@')[0];
+    state.user = { name, email };
+    setUserUI(name);
+    showToast('Welcome back, ' + name + '! 👋');
+    setTimeout(() => goTo('page-waste'), 600);
+  }
+
+  function doRegister() {
+    const fname = document.getElementById('reg-fname').value;
+    const lname = document.getElementById('reg-lname').value;
+    const email = document.getElementById('reg-email').value;
+    const phone = document.getElementById('reg-phone').value;
+    const pass = document.getElementById('reg-pass').value;
+    const confirm = document.getElementById('reg-confirm').value;
+    const terms = document.getElementById('reg-terms').checked;
+    if (!fname || !email || !phone || !pass) { showToast('Please fill all required fields', true); return; }
+    if (pass !== confirm) { showToast('Passwords do not match', true); return; }
+    if (!terms) { showToast('Please accept terms', true); return; }
+    const name = fname + ' ' + lname;
+    state.user = { name, email };
+    setUserUI(name);
+    showToast('Account created! Welcome, ' + fname + ' 🎉');
+    setTimeout(() => goTo('page-waste'), 600);
+  }
+
+  function setUserUI(name) {
+    const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+    ['nav-username', 'nav-username2'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = name.split(' ')[0] + ' ' + (name.split(' ')[1]?.[0] || '') + '.';
+    });
+    ['nav-avatar', 'nav-avatar2', 'nav-avatar3', 'nav-avatar4', 'nav-avatar5'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = initials;
+    });
+    // Pre-fill account page
+    document.getElementById('acc-name').value = name;
+    document.getElementById('acc-email').value = state.user.email;
+  }
+
+  /* ── WASTE SELECTION ── */
+  const wasteData = {
+    glass: { name: 'Glass', icon: '🪟', rate: 3.5 },
+    rubber: { name: 'Rubber', icon: '🔩', rate: 11 },
+    plastic: { name: 'Plastic', icon: '🧴', rate: 15 },
+    metal: { name: 'Iron/Metal', icon: '⚙️', rate: 35 },
+    paper: { name: 'Paper', icon: '📦', rate: 8 },
+    ewaste: { name: 'E-Waste', icon: '💻', rate: 120 },
+  };
+
+  function toggleWaste(el, type) {
+    el.classList.toggle('selected');
+    updateWasteState();
+  }
+
+  function updateWasteState() {
+    const selected = document.querySelectorAll('.waste-card.selected');
+    const notice = document.getElementById('qty-notice');
+    const qtyRow = document.getElementById('qty-inputs');
+    const info = document.getElementById('waste-selection-info');
+
+    if (selected.length === 0) {
+      notice.style.display = 'none';
+      qtyRow.innerHTML = '';
+      info.textContent = 'No categories selected';
+      return;
+    }
+
+    notice.style.display = 'flex';
+    qtyRow.innerHTML = '';
+    let types = [];
+
+    selected.forEach(card => {
+      const type = card.dataset.type;
+      types.push(wasteData[type].name);
+      const div = document.createElement('div');
+      div.className = 'qty-item';
+      div.innerHTML = `
+        <label>${wasteData[type].icon} ${wasteData[type].name}</label>
+        <input type="number" id="qty-${type}" min="50" step="10" value="50" oninput="updatePickupSummary()">
+        <span>kg</span>
+      `;
+      qtyRow.appendChild(div);
+    });
+
+    info.textContent = types.join(', ');
+    updatePickupSummary();
+  }
+
+  function nextFromWaste() {
+    const selected = document.querySelectorAll('.waste-card.selected');
+    if (selected.length === 0) { showToast('Please select at least one waste type', true); return; }
+    // Validate quantities
+    let valid = true;
+    selected.forEach(card => {
+      const input = document.getElementById('qty-' + card.dataset.type);
+      if (input && parseInt(input.value) < 50) {
+        showToast('Minimum 50 kg per category required', true);
+        valid = false;
+      }
+    });
+    if (!valid) return;
+    updatePickupSummary();
+    goTo('page-account');
+  }
+
+  function updatePickupSummary() {
+    const selected = document.querySelectorAll('.waste-card.selected');
+    let types = [], totalKg = 0, totalEarn = 0;
+    selected.forEach(card => {
+      const type = card.dataset.type;
+      const input = document.getElementById('qty-' + type);
+      const kg = input ? parseInt(input.value) || 50 : 50;
+      types.push(wasteData[type].name);
+      totalKg += kg;
+      totalEarn += kg * wasteData[type].rate;
+    });
+    const typesEl = document.getElementById('ps-types');
+    const weightEl = document.getElementById('ps-weight');
+    const earnEl = document.getElementById('ps-earn');
+    const envEl = document.getElementById('env-impact');
+    if (typesEl) typesEl.textContent = types.join(', ') || '–';
+    if (weightEl) weightEl.textContent = totalKg ? totalKg + ' kg' : '–';
+    if (earnEl) earnEl.textContent = totalEarn ? '₹' + totalEarn.toLocaleString('en-IN') : '–';
+    if (envEl) envEl.textContent = (totalKg * 0.72).toFixed(1);
+    state.wasteTotal = totalKg;
+    state.wasteEarn = totalEarn;
+  }
+
+  /* ── ACCOUNT ── */
+  function locateMe() {
+    showToast('📡 Fetching location...');
+    setTimeout(() => {
+      document.getElementById('acc-addr1').value = 'MG Road, Labbipet';
+      document.getElementById('acc-city').value = 'Vijayawada';
+      showToast('✅ Location detected: Vijayawada, AP');
+      state.location = 'Vijayawada, AP';
+    }, 1200);
+  }
+
+  function nextFromAccount() {
+    const name = document.getElementById('acc-name').value;
+    const phone = document.getElementById('acc-phone').value;
+    if (!name || !phone) { showToast('Please fill Name and Phone', true); return; }
+    state.location = document.getElementById('acc-addr1').value || 'Your location';
+    document.getElementById('ps-loc').textContent = state.location;
+    const trackId = 'T2C-' + Math.floor(1000 + Math.random() * 9000);
+    state.trackingId = trackId;
+    document.getElementById('tracking-id-val').textContent = trackId;
+    document.getElementById('suc-tracking').textContent = trackId;
+    goTo('page-pickup');
+    // Set default date
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    document.getElementById('pickup-date').value = d.toISOString().split('T')[0];
+    document.getElementById('ps-date').textContent = d.toDateString();
+    updatePickupSummary();
+  }
+
+  /* ── PICKUP ── */
+  function selectSlot(el) {
+    if (el.classList.contains('unavailable')) return;
+    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('ps-slot').textContent = el.textContent;
+  }
+
+  function nextFromPickup() {
+    const date = document.getElementById('pickup-date').value;
+    if (!date) { showToast('Please select a pickup date', true); return; }
+    document.getElementById('ps-date').textContent = new Date(date).toDateString();
+    state.pickupDate = date;
+    showToast('Pickup confirmed! 🚛');
+    goTo('page-tracking');
+  }
+
+  /* ── TRACKING ── */
+  function copyTrackingId() {
+    navigator.clipboard?.writeText(state.trackingId).catch(() => {});
+    showToast('Tracking ID copied! 📋');
+  }
+
+  /* ── MEDIA ── */
+  let mediaCount = 0;
+  function handleFiles(e) {
+    const files = Array.from(e.target.files);
+    if (mediaCount + files.length > 10) { showToast('Max 10 files allowed', true); return; }
+    const preview = document.getElementById('media-preview');
+    files.forEach(file => {
+      if (mediaCount >= 10) return;
+      mediaCount++;
+      const div = document.createElement('div');
+      div.className = 'media-thumb';
+      const isVideo = file.type.startsWith('video/');
+      if (file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          div.style.backgroundImage = `url(${ev.target.result})`;
+          div.style.backgroundSize = 'cover';
+          div.style.backgroundPosition = 'center';
+          div.innerHTML = `<div class="remove" onclick="removeMedia(this.parentElement)">✕</div>`;
+        };
+        reader.readAsDataURL(file);
+      } else {
+        div.innerHTML = `🎬<div class="remove" onclick="removeMedia(this.parentElement)">✕</div>`;
+      }
+      preview.appendChild(div);
+      document.getElementById('media-count').textContent = mediaCount + ' file' + (mediaCount !== 1 ? 's' : '') + ' added';
+    });
+    showToast(files.length + ' file(s) added ✅');
+  }
+
+  function removeMedia(el) {
+    el.remove();
+    mediaCount = Math.max(0, mediaCount - 1);
+    document.getElementById('media-count').textContent = mediaCount + ' file' + (mediaCount !== 1 ? 's' : '') + ' added';
+  }
+
+  // Drag & drop
+  const uz = document.getElementById('upload-zone');
+  if (uz) {
+    uz.addEventListener('dragover', e => { e.preventDefault(); uz.classList.add('drag'); });
+    uz.addEventListener('dragleave', () => uz.classList.remove('drag'));
+    uz.addEventListener('drop', e => {
+      e.preventDefault(); uz.classList.remove('drag');
+      const dt = e.dataTransfer;
+      if (dt.files.length) handleFiles({ target: { files: dt.files } });
+    });
+  }
+
+  /* ── MARKETPLACE ── */
+  const products = [
+    { id: 1, cat: 'furniture', icon: '🪑', name: 'Wooden Chair Set (4)', seller: 'Arjun M.', price: 2800, original: 8000, weight: 18, condition: 'Good', qty: 50 },
+    { id: 2, cat: 'electronics', icon: '📺', name: 'LED TV 32" (Samsung)', seller: 'Priya K.', price: 5500, original: 18000, weight: 8, condition: 'Excellent', qty: 50 },
+    { id: 3, cat: 'appliances', icon: '🧺', name: 'Washing Machine (Semi)', seller: 'Ravi S.', price: 3200, original: 12000, weight: 30, condition: 'Good', qty: 50 },
+    { id: 4, cat: 'vehicles', icon: '🚲', name: 'Hero Bicycle (Adult)', seller: 'Deepa R.', price: 1400, original: 4500, weight: 12, condition: 'Fair', qty: 50 },
+    { id: 5, cat: 'metal', icon: '⚙️', name: 'Steel Almiral Cupboard', seller: 'Kumar T.', price: 2100, original: 7000, weight: 45, condition: 'Good', qty: 50 },
+    { id: 6, cat: 'appliances', icon: '❄️', name: 'Refrigerator 180L (LG)', seller: 'Sita B.', price: 4800, original: 15000, weight: 28, condition: 'Good', qty: 50 },
+  ];
+
+  function renderProducts(filter = 'all') {
+    const grid = document.getElementById('product-grid');
+    if (!grid) return;
+    const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
+    grid.innerHTML = filtered.map(p => `
+      <div class="product-card" data-cat="${p.cat}">
+        <div class="product-img" style="background:linear-gradient(135deg,var(--surface2),var(--surface3));">
+          <div class="product-qty-badge">Min 50 kg</div>
+          <span style="position:relative;z-index:1;font-size:52px;">${p.icon}</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">${p.name}</div>
+          <div class="product-meta">
+            <span>👤 ${p.seller}</span>
+            <span class="badge badge-${p.condition === 'Excellent' ? 'green' : p.condition === 'Good' ? 'amber' : 'red'}">${p.condition}</span>
+          </div>
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">~${p.weight} kg · ≥50 kg listing min</div>
+          <div class="product-price-row">
+            <div>
+              <div class="product-price">₹${p.price.toLocaleString('en-IN')} <span>/ unit</span></div>
+              <div style="font-size:11px;color:var(--text-muted);text-decoration:line-through;">MRP ₹${p.original.toLocaleString('en-IN')}</div>
+            </div>
+            <button class="buy-btn" onclick="showToast('Added to cart: ${p.name} 🛒')">Buy</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterMarket(el, cat) {
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    renderProducts(cat);
+  }
+
+  /* ── PAYMENT ── */
+  function selectPayment(el) {
+    document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function formatCard(input) {
+    let v = input.value.replace(/\D/g, '').substring(0, 16);
+    v = v.replace(/(.{4})/g, '$1 ').trim();
+    input.value = v;
+    const disp = v.length >= 4 ? '•••• •••• •••• ' + v.replace(/\s/g, '').slice(-4) : '•••• •••• •••• ••••';
+    document.getElementById('disp-card-num').textContent = disp;
+  }
+
+  function formatExpiry(input) {
+    let v = input.value.replace(/\D/g, '').substring(0, 4);
+    if (v.length > 2) v = v.slice(0, 2) + '/' + v.slice(2);
+    input.value = v;
+    if (v.length === 5) document.getElementById('disp-card-exp').textContent = v;
+  }
+
+  function confirmPayment() {
+    showToast('Processing payment... ⚙️');
+    setTimeout(() => {
+      launchConfetti();
+      goTo('page-success');
+    }, 1500);
+  }
+
+  /* ── CONFETTI ── */
+  function launchConfetti() {
+    const container = document.getElementById('confetti');
+    container.innerHTML = '';
+    const colors = ['#4ade80', '#22c55e', '#fbbf24', '#f59e0b', '#60a5fa', '#f472b6', '#a78bfa'];
+    for (let i = 0; i < 80; i++) {
+      const p = document.createElement('div');
+      p.className = 'confetti-piece';
+      p.style.cssText = `
+        left: ${Math.random() * 100}%;
+        background: ${colors[Math.floor(Math.random() * colors.length)]};
+        border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+        width: ${4 + Math.random() * 8}px;
+        height: ${4 + Math.random() * 8}px;
+        animation-duration: ${2 + Math.random() * 3}s;
+        animation-delay: ${Math.random() * 1.5}s;
+      `;
+      container.appendChild(p);
+    }
+    setTimeout(() => container.innerHTML = '', 6000);
+  }
+
+  /* ── RESET ── */
+  function resetApp() {
+    state.wastes = {};
+    state.wasteTotal = 0;
+    state.wasteEarn = 0;
+    mediaCount = 0;
+    document.querySelectorAll('.waste-card').forEach(c => c.classList.remove('selected'));
+    document.getElementById('qty-inputs').innerHTML = '';
+    document.getElementById('qty-notice').style.display = 'none';
+    document.getElementById('media-preview').innerHTML = '';
+    document.getElementById('media-count').textContent = '0 files added (optional)';
+    goTo('page-waste');
+  }
+
+  /* ── INIT ── */
+  renderProducts();
+  // Set min date for pickup
+  const dateInput = document.getElementById('pickup-date');
+  if (dateInput) {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    dateInput.min = tomorrow.toISOString().split('T')[0];
+  }
+</script>

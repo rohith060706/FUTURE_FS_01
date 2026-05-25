@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio website of Bowrisetty Rohith Sai, B.Tech CSE student and future full stack developer." />
+  <title>Bowrisetty Rohith Sai | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="loader" id="loader">
+    <div class="loader-ring"></div>
+    <p>Loading Portfolio</p>
+  </div>
+
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="logo" href="#home">ROHITH<span>.</span></a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#certifications" class="nav-link">Certifications</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark and light mode">
+        <i class="fa-solid fa-sun"></i>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="eyebrow">Hello, I am</p>
+          <h1>Bowrisetty Rohith Sai</h1>
+          <p class="typing-line">
+            <span id="typingText"></span><span class="cursor">|</span>
+          </p>
+          <p class="hero-summary">
+            B.Tech CSE student from Andhra Pradesh, India, focused on software
+            development, problem solving, and building clean web experiences.
+          </p>
+
+          <div class="social-actions" aria-label="Social links">
+            <a class="social-btn" href="https://in.linkedin.com/in/rohith-sai060706" target="_blank" rel="noopener">
+              <i class="fa-brands fa-linkedin"></i>
+              LinkedIn
+            </a>
+            <a class="social-btn" href="https://github.com/rohith060706" target="_blank" rel="noopener">
+              <i class="fa-brands fa-github"></i>
+              GitHub
+            </a>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn primary-btn" href="assets/Rohith-Sai-Resume.pdf" download>
+              <i class="fa-solid fa-file-arrow-down"></i>
+              Download Resume
+            </a>
+            <a class="btn ghost-btn" href="#contact">
+              <i class="fa-regular fa-paper-plane"></i>
+              Contact Me
+            </a>
+          </div>
+
+          <div class="hero-contact-line">
+            <span><i class="fa-solid fa-location-dot"></i> Andhra Pradesh, India</span>
+            <a href="mailto:rohith060706@gmail.com"><i class="fa-regular fa-envelope"></i> rohith060706@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="profile-wrap reveal">
+          <div class="profile-card glass-card">
+            <div class="profile-image" role="img" aria-label="Professional profile photo">
+              <img src="assets/profile-photo.jpeg" alt="Bowrisetty Rohith Sai profile photo" />
+              <i class="fa-solid fa-user-graduate"></i>
+            </div>
+            <div class="profile-badge">
+              <i class="fa-solid fa-code"></i>
+              Future Full Stack Developer
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats section-slim">
+      <div class="container stats-grid reveal">
+        <div class="stat glass-card">
+          <strong class="counter" data-target="9.21">0</strong>
+          <span>Current CGPA</span>
+        </div>
+        <div class="stat glass-card">
+          <strong class="counter" data-target="93.6">0</strong>
+          <span>Intermediate %</span>
+        </div>
+        <div class="stat glass-card">
+          <strong class="counter" data-target="83.3">0</strong>
+          <span>School %</span>
+        </div>
+        <div class="stat glass-card">
+          <strong class="counter" data-target="2">0</strong>
+          <span>Projects</span>
+        </div>
+        <div class="stat glass-card">
+          <strong class="counter" data-target="19">0</strong>
+          <span>Certifications</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container two-column">
+        <div class="section-heading reveal">
+          <p class="eyebrow">About Me</p>
+          <h2>Curious, consistent, and ready to build.</h2>
+        </div>
+        <div class="about-card glass-card reveal">
+          <p>
+            I am a passionate Computer Science student interested in software development,
+            web technologies, artificial intelligence, and problem-solving. I enjoy turning
+            ideas into practical digital solutions while strengthening my fundamentals every day.
+          </p>
+          <p>
+            I am enthusiastic about internship opportunities where I can contribute,
+            learn from real teams, and keep improving through continuous learning,
+            discipline, and hands-on project work.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section education-journey" id="education">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Education</p>
+          <h2>My Academic Journey</h2>
+        </div>
+
+        <div class="education-cards">
+          <article class="education-card glass-card reveal">
+            <div class="education-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <span class="education-year">2024-2028</span>
+            <h3>B.Tech - Computer Science &amp; Engineering</h3>
+            <p>Lakireddy Bali Reddy College of Engineering - Mylavaram</p>
+            <strong>CGPA: 9.21</strong>
+            <div class="semester-grid" aria-label="B.Tech semesters">
+              <a href="assets/sem1.pdf" target="_blank" rel="noopener">SEM 1</a>
+              <a href="assets/sem2.pdf" target="_blank" rel="noopener">SEM 2</a>
+              <a href="assets/sem3.pdf" target="_blank" rel="noopener">SEM 3</a>
+              <span class="coming-soon">SEM 4</span>
+              <span class="coming-soon">SEM 5</span>
+              <span class="coming-soon">SEM 6</span>
+              <span class="coming-soon">SEM 7</span>
+              <span class="coming-soon">SEM 8</span>
+            </div>
+          </article>
+
+          <article class="education-card glass-card reveal">
+            <div class="education-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+            <span class="education-year">2022-2024</span>
+            <h3>Intermediate - MPC</h3>
+            <p>Sarada Educational Institutions - Vijayawada</p>
+            <strong>93.6%</strong>
+            <a class="certificate-link" href="assets/inter-certificate.pdf" target="_blank" rel="noopener">
+              <i class="fa-regular fa-eye"></i>
+              View Certificate
+            </a>
+          </article>
+
+          <article class="education-card glass-card reveal">
+            <div class="education-icon"><i class="fa-solid fa-book-open"></i></div>
+            <span class="education-year">2021-2022</span>
+            <h3>School Education (10th)</h3>
+            <p>Bhashyam School - Vijayawada</p>
+            <strong>83.3%</strong>
+            <a class="certificate-link" href="assets/school-certificate.jpg" target="_blank" rel="noopener">
+              <i class="fa-regular fa-eye"></i>
+              View Certificate
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Technical Skills</p>
+          <h2>Tools and concepts I am building with.</h2>
+        </div>
+
+        <div class="technical-skills glass-card reveal">
+          <div class="skill-row">
+            <h3>Programming Languages:</h3>
+            <p>C, Java, Python, C++</p>
+          </div>
+          <div class="skill-row">
+            <h3>Database:</h3>
+            <p>SQL, DBMS</p>
+          </div>
+          <div class="skill-row">
+            <h3>Data Structures:</h3>
+            <p>Arrays, Strings, Linked Lists, Stacks, Queues, Trees</p>
+          </div>
+          <div class="skill-row">
+            <h3>Web Technologies:</h3>
+            <p>HTML, CSS, JavaScript</p>
+          </div>
+          <div class="skill-row">
+            <h3>Currently Learning:</h3>
+            <p>Artificial Intelligence fundamentals, AI tools, and real-world AI applications</p>
+          </div>
+          <div class="skill-row">
+            <h3>Tools:</h3>
+            <p>Git, GitHub, VS Code, MS Excel, MS PowerPoint</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <p class="eyebrow">Projects</p>
+          <h2>Practical ideas with real-world value</h2>
+        </div>
+        <div class="card-grid project-grid">
+          <article class="project-card glass-card reveal">
+            <div class="project-icon"><i class="fa-solid fa-recycle"></i></div>
+            <h3>Real-Life Waste Management Solution (Trash2Cash)</h3>
+            <p>
+              Trash2Cash is a waste management web platform created as a practical
+              solution for real-life waste segregation and disposal problems. It connects
+              users with waste collectors and recycling centers using incentive-based recycling.
+            </p>
+            <div class="project-gallery" aria-label="Trash2Cash project screenshots">
+              <a href="assets/trash2cash-login.png" target="_blank" rel="noopener">
+                <img src="assets/trash2cash-login.png" alt="Trash2Cash login screen" />
+              </a>
+              <a href="assets/trash2cash-waste-types.png" target="_blank" rel="noopener">
+                <img src="assets/trash2cash-waste-types.png" alt="Trash2Cash waste type selection screen" />
+              </a>
+              <a href="assets/trash2cash-location.png" target="_blank" rel="noopener">
+                <img src="assets/trash2cash-location.png" alt="Trash2Cash account and pickup location screen" />
+              </a>
+              <a href="assets/trash2cash-pickup.png" target="_blank" rel="noopener">
+                <img src="assets/trash2cash-pickup.png" alt="Trash2Cash pickup scheduling screen" />
+              </a>
+              <a href="assets/trash2cash-payment.png" target="_blank" rel="noopener">
+                <img src="assets/trash2cash-payment.png" alt="Trash2Cash payment details screen" />
+              </a>
+            </div>
+            <div class="project-links">
+              <a href="assets/trash2cash-program.txt" target="_blank" rel="noopener" class="card-link">
+                View Program <i class="fa-solid fa-code"></i>
+              </a>
+              <a href="assets/waste-management-presentation.pptx" class="card-link" download>
+                Download PPT <i class="fa-solid fa-file-powerpoint"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card glass-card reveal">
+            <div class="project-icon"><i class="fa-solid fa-dumbbell"></i></div>
+            <h3>Inside Fitness - Premium Gym Website</h3>
+            <p>
+              Inside Fitness is a modern, fully responsive gym website created for a
+              real local business using HTML, CSS, and JavaScript. It features a
+              futuristic interface, BMI calculator, workout plans, trainer profiles,
+              animations, interactive sections, Vercel deployment, and GitHub source control.
+            </p>
+            <div class="project-gallery three-preview" aria-label="Inside Fitness project previews">
+              <a href="assets/inside-fitness-hero.png" target="_blank" rel="noopener">
+                <img src="assets/inside-fitness-hero.png" alt="Inside Fitness hero section preview" />
+              </a>
+              <a href="assets/inside-fitness-trainer.png" target="_blank" rel="noopener">
+                <img src="assets/inside-fitness-trainer.png" alt="Inside Fitness trainer profile preview" />
+              </a>
+              <a href="assets/inside-fitness-transformation.png" target="_blank" rel="noopener">
+                <img src="assets/inside-fitness-transformation.png" alt="Inside Fitness transformation section preview" />
+              </a>
+            </div>
+            <div class="project-links">
+              <a href="https://future-fs-03-umber.vercel.app" target="_blank" rel="noopener" class="card-link">
+                Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+              <a href="https://github.com/rohith060706/FUTURE_FS_03" target="_blank" rel="noopener" class="card-link">
+                GitHub Code <i class="fa-brands fa-github"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Certifications</p>
+          <h2>Verified learning milestones.</h2>
+          <div class="cert-total glass-card">Total Certifications: <strong>22</strong></div>
+        </div>
+
+        <div class="cert-category-grid">
+          <button class="cert-category-card reveal" type="button" data-open-cert-modal="infosys">
+            <span class="cert-card-top"><i class="fa-solid fa-circle-check"></i></span>
+            <span class="cert-card-body">
+              <strong>Infosys Springboard</strong>
+              <em>15 Certificates</em>
+            </span>
+          </button>
+
+          <button class="cert-category-card reveal" type="button" data-open-cert-modal="nptel">
+            <span class="cert-card-top"><i class="fa-solid fa-award"></i></span>
+            <span class="cert-card-body">
+              <strong>NPTEL</strong>
+              <em>2 Certificates</em>
+            </span>
+          </button>
+
+          <button class="cert-category-card reveal" type="button" data-open-cert-modal="cisco">
+            <span class="cert-card-top"><i class="fa-solid fa-chart-column"></i></span>
+            <span class="cert-card-body">
+              <strong>Cisco</strong>
+              <em>1 Certificate</em>
+            </span>
+          </button>
+
+          <button class="cert-category-card reveal" type="button" data-open-cert-modal="pvpsit">
+            <span class="cert-card-top"><i class="fa-solid fa-building-columns"></i></span>
+            <span class="cert-card-body">
+              <strong>PVPSIT</strong>
+              <em>2 Certificates</em>
+            </span>
+          </button>
+
+          <button class="cert-category-card reveal" type="button" data-open-cert-modal="lbrce">
+            <span class="cert-card-top"><i class="fa-solid fa-graduation-cap"></i></span>
+            <span class="cert-card-body">
+              <strong>LBRCE</strong>
+              <em>1 Certificate</em>
+            </span>
+          </button>
+
+          <article class="cert-category-card reveal">
+            <span class="cert-card-top"><i class="fa-solid fa-trophy"></i></span>
+            <span class="cert-card-body">
+              <strong>CodeChef</strong>
+              <em>1 Certificate</em>
+            </span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="cert-modal" id="infosysCertModal" aria-hidden="true">
+      <div class="cert-modal-panel" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+        <button class="cert-modal-close" type="button" aria-label="Close certificates" data-close-cert-modal>
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="cert-modal-header">
+          <p><i class="fa-regular fa-folder-open"></i> Certificates</p>
+          <h2 id="certModalTitle">Infosys Springboard</h2>
+          <span>Programming, AI, data science, and emerging technology certificates</span>
+        </div>
+
+        <div class="cert-list">
+          <article><div><h3>Programming Fundamentals using Python - Part 1</h3><p>Infosys Springboard</p></div><a href="assets/infosys-certificate-01.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+          <article><div><h3>Programming Fundamentals using Python - Part 2</h3><p>Infosys Springboard</p></div><a href="assets/infosys-certificate-02.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+          <article><div><h3>Python Foundation Certification</h3><p>Infosys Springboard</p></div><a href="assets/infosys-certificate-03.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+          <article><div><h3>Basics of Python</h3><p>Infosys Springboard</p></div><a href="assets/infosys-certificate-04.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+          <article><div><h3>Deep Learning for Developers</h3><p>Infosys Springboard</p></div><a href="assets/infosys-certificate-05.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+          <article><div><h3>Generative Models for Developers</h3><p>Infosys Springboard</p></div><a href="assets/infosys-certificate-06.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+          <article><div><h3>OpenAI Generative Pre-trained Transformer 3 (GPT-3) for Developers</h3><p>Infosys Springboard</p></div><a href="assets/infosys-certificate-07.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+          <article><div><h3>Introduction to OpenAI GPT Models</h3><p>Infosys Springboard</p></div><a href="assets/infosys-certificate-08.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+          <article><div><h3>Artificial Intelligence Primer Certification</h3><p>Infosys Springboard</p></div><a href="assets/infosys-certificate-09.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+          <article><div><h3>Introduction to Robotic Process Automation</h3><p>Infosys Springboard</p></div><a href="assets/infosys-certificate-10.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+          <article><div><h3>Computer Vision 101</h3><p>Infosys Springboard</p></div><a href="assets/infosys-certificate-11.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+          <article><div><h3>Introduction to Deep Learning</h3><p>Infosys Springboard</p></div><a href="assets/infosys-certificate-12.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+          <article><div><h3>Introduction to Artificial Intelligence</h3><p>Infosys Springboard</p></div><a href="assets/infosys-certificate-13.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+          <article><div><h3>Introduction to Natural Language Processing</h3><p>Infosys Springboard</p></div><a href="assets/infosys-certificate-14.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+          <article><div><h3>Introduction to Data Science</h3><p>Infosys Springboard</p></div><a href="assets/infosys-certificate-15.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-modal" id="nptelCertModal" aria-hidden="true">
+      <div class="cert-modal-panel" role="dialog" aria-modal="true" aria-labelledby="nptelCertModalTitle">
+        <button class="cert-modal-close" type="button" aria-label="Close certificates" data-close-cert-modal>
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="cert-modal-header">
+          <p><i class="fa-regular fa-folder-open"></i> Certificates</p>
+          <h2 id="nptelCertModalTitle">NPTEL</h2>
+          <span>Online certification courses completed through NPTEL</span>
+        </div>
+
+        <div class="cert-list">
+          <article><div><h3>The Joy of Computing using Python</h3><p>NPTEL</p></div><a href="assets/nptel-certificate-01.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+          <article><div><h3>Data Analytics with Python</h3><p>NPTEL</p></div><a href="assets/nptel-certificate-02.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-modal" id="ciscoCertModal" aria-hidden="true">
+      <div class="cert-modal-panel" role="dialog" aria-modal="true" aria-labelledby="ciscoCertModalTitle">
+        <button class="cert-modal-close" type="button" aria-label="Close certificates" data-close-cert-modal>
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="cert-modal-header">
+          <p><i class="fa-regular fa-folder-open"></i> Certificates</p>
+          <h2 id="ciscoCertModalTitle">Cisco</h2>
+          <span>Networking Academy certification</span>
+        </div>
+
+        <div class="cert-list">
+          <article><div><h3>Python Essentials 1</h3><p>Cisco Networking Academy</p></div><a href="assets/cisco-python-essentials-1.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-modal" id="pvpsitCertModal" aria-hidden="true">
+      <div class="cert-modal-panel" role="dialog" aria-modal="true" aria-labelledby="pvpsitCertModalTitle">
+        <button class="cert-modal-close" type="button" aria-label="Close certificates" data-close-cert-modal>
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="cert-modal-header">
+          <p><i class="fa-regular fa-folder-open"></i> Certificates</p>
+          <h2 id="pvpsitCertModalTitle">Prasad V. Potluri Siddhartha Institute of Technology</h2>
+          <span>College-level certificates completed at PVPSIT</span>
+        </div>
+
+        <div class="cert-list">
+          <article><div><h3>PVPSIT Certificate 1</h3><p>Prasad V. Potluri Siddhartha Institute of Technology</p></div><a href="assets/pvpsit-certificate-01.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+          <article><div><h3>PVPSIT Certificate 2</h3><p>Prasad V. Potluri Siddhartha Institute of Technology</p></div><a href="assets/pvpsit-certificate-02.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-modal" id="lbrceCertModal" aria-hidden="true">
+      <div class="cert-modal-panel" role="dialog" aria-modal="true" aria-labelledby="lbrceCertModalTitle">
+        <button class="cert-modal-close" type="button" aria-label="Close certificates" data-close-cert-modal>
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="cert-modal-header">
+          <p><i class="fa-regular fa-folder-open"></i> Certificates</p>
+          <h2 id="lbrceCertModalTitle">Lakireddy Bali Reddy College of Engineering</h2>
+          <span>College certificate completed at LBRCE</span>
+        </div>
+
+        <div class="cert-list">
+          <article><div><h3>LBRCE Certificate</h3><p>Lakireddy Bali Reddy College of Engineering</p></div><a href="assets/lbrce-certificate-01.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> View Certificate</a></article>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="strengths">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <p class="eyebrow">Strengths</p>
+          <h2>What I bring to a team</h2>
+        </div>
+        <div class="card-grid strengths-grid">
+          <article class="strength-card glass-card reveal"><i class="fa-solid fa-lightbulb"></i><h3>Problem Solving</h3></article>
+          <article class="strength-card glass-card reveal"><i class="fa-solid fa-users"></i><h3>Teamwork</h3></article>
+          <article class="strength-card glass-card reveal"><i class="fa-solid fa-comments"></i><h3>Communication</h3></article>
+          <article class="strength-card glass-card reveal"><i class="fa-solid fa-bolt"></i><h3>Quick Learner</h3></article>
+          <article class="strength-card glass-card reveal"><i class="fa-solid fa-bullseye"></i><h3>Discipline</h3></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section resume-section" id="resume">
+      <div class="container">
+        <div class="resume-card glass-card reveal">
+          <div>
+            <p class="eyebrow">Resume</p>
+            <h2>Download my resume</h2>
+            <p>Get a quick overview of my education, skills, certifications, and project work.</p>
+          </div>
+          <div class="resume-actions">
+            <a class="btn primary-btn" href="assets/Rohith-Sai-Resume.pdf" download>
+              <i class="fa-solid fa-file-arrow-down"></i>
+              Download
+            </a>
+            <a class="btn ghost-btn" href="assets/Rohith-Sai-Resume.pdf" target="_blank" rel="noopener">
+              <i class="fa-regular fa-eye"></i>
+              View
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section declaration-section" id="declaration">
+      <div class="container">
+        <div class="declaration-card glass-card reveal">
+          <h2><i class="fa-solid fa-shield-halved"></i> Declaration</h2>
+          <p>
+            I am Bowrisetty Rohith Sai, a CSE student who is continuously improving through
+            projects, certifications, and practical learning, and I present this portfolio as an
+            honest reflection of my skills, education, and goals.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Contact</p>
+          <h2>Let us connect and create something useful.</h2>
+          <div class="contact-list">
+            <a href="mailto:rohith060706@gmail.com"><i class="fa-solid fa-envelope"></i> rohith060706@gmail.com</a>
+            <a href="tel:+919247415785"><i class="fa-solid fa-phone"></i> +91 92474 15785</a>
+            <a href="https://in.linkedin.com/in/rohith-sai060706" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn Profile</a>
+          </div>
+        </div>
+
+        <form class="contact-form glass-card reveal">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" required />
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="Your email" required />
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Write your message" required></textarea>
+
+          <button class="btn primary-btn" type="submit">
+            <i class="fa-solid fa-paper-plane"></i>
+            Send Message
+          </button>
+          <p class="form-note" id="formNote" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <footer class="footer">
+    <p>Designed &amp; Developed by Rohith Sai</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
